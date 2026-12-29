@@ -198,11 +198,12 @@
   background: var(--c-soft);
   grid-template-columns: 1fr 1fr;
 }
+/* The text lines up with the logo: 592px is half the page's 1184px, measured from the middle. */
 .hero > div {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 64px clamp(24px, 5vw, 72px) 64px max(var(--gutter), calc((100vw - 1184px) / 2));
+  padding: 64px clamp(24px, 5vw, 72px) 64px max(var(--gutter), calc(100% - 592px));
 }
 .hero .lead {
   max-width: 34ch;
@@ -759,7 +760,7 @@
     grid-template-columns: 1fr;
   }
   .hero > div {
-    padding: 40px 20px 36px;
+    padding: 40px var(--gutter) 36px;
   }
   .hero .lead {
     max-width: none;
