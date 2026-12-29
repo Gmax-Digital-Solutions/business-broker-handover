@@ -1,0 +1,78 @@
+@import "tailwindcss";
+@import "./handover.css" layer(components);
+
+@theme inline {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-deep: var(--c-deep);
+  --color-main: var(--c-main);
+  --color-bright: var(--c-bright);
+  --color-soft: var(--c-soft);
+  --color-ink: var(--c-ink);
+  --color-text: var(--c-text);
+  --font-sans: var(--font-host), "Helvetica Neue", Arial, sans-serif;
+}
+
+@theme {
+  /* Where the photo and the words sit side by side. */
+  --breakpoint-wide: 56.3125rem;
+}
+
+@layer base {
+  :root {
+    /* Thin lines and field edges, mixed from the brand color. */
+    --line: color-mix(in oklab, var(--c-deep) 14%, #ffffff);
+    --line-firm: color-mix(in oklab, var(--c-deep) 22%, #ffffff);
+    --edge: color-mix(in oklab, var(--c-text) 62%, #ffffff);
+    --gutter: clamp(20px, 4vw, 48px);
+    --gap: clamp(50px, 7vw, 100px);
+  }
+  html {
+    background: #ffffff;
+  }
+  body {
+    overflow-x: clip;
+    color: var(--c-text);
+    font-family: var(--font-sans);
+    font-size: 18px;
+    line-height: 1.55;
+  }
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+  h1,
+  h2,
+  h3 {
+    color: var(--c-ink);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+  h1 {
+    color: var(--c-deep);
+    font-size: clamp(40px, 4.4vw, 62px);
+    letter-spacing: -0.04em;
+  }
+  h2 {
+    font-size: clamp(34px, 3.6vw, 50px);
+  }
+  h3 {
+    font-size: 24px;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  button,
+  summary {
+    cursor: pointer;
+  }
+  :where(a, button, input, select, summary):focus-visible {
+    outline: 3px solid var(--c-main);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+}
